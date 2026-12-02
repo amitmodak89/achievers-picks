@@ -31,6 +31,19 @@ def link(item):
 
 # Each item: name, why, look, and EITHER "asin" (exact product from SiteStripe) or "q" (search keywords).
 PICKS = [
+    {"id": "cameras", "title": "Home security cameras",
+     "intro": "Wi-Fi cameras we suggest to friends and family for keeping an eye on home, elders, pets or the front gate from your phone.",
+     "items": [
+        {"name": "Qubo indoor Wi-Fi security camera", "asin": "B0G64G64YL",
+         "why": "Watch rooms, kids, elders or pets live from your phone, with motion alerts when something moves.",
+         "look": "Pan-tilt 360° view, night vision, two-way talk, microSD and cloud recording options, and a Made-in-India brand with local service."},
+        {"name": "Qubo outdoor Wi-Fi security camera", "asin": "B0H2LW2B47",
+         "why": "Covers the gate, parking or entrance, and alerts you on your phone when someone comes in.",
+         "look": "Weatherproof body for Indian monsoons, colour night vision, person detection, and a strong Wi-Fi signal where you mount it."},
+        {"name": "High-endurance microSD card", "q": "high endurance microsd card 128gb for cctv camera",
+         "why": "Cameras write video all day; ordinary cards wear out quickly. A high-endurance card keeps recording reliably.",
+         "look": "Marked 'High Endurance' or for surveillance, 64–128 GB, Class 10 / U3."},
+     ]},
     {"id": "work-from-home", "title": "Work-from-home desk",
      "intro": "The kit we actually use while writing code eight hours a day. Comfort first, then speed.",
      "items": [
@@ -207,6 +220,7 @@ HEAD = """<!doctype html>
 <header class="top">
   <a class="brand" href="/"><img src="/assets/favicon.png" alt="" width="28" height="28"> Achievers <span>Picks</span></a>
   <nav>
+    <a href="/#cameras">Cameras</a>
     <a href="/#work-from-home">Desk</a>
     <a href="/#developer-gear">Gear</a>
     <a href="/#books">Books</a>
@@ -271,7 +285,7 @@ def build_index():
       <h3>{esc(it["name"])}</h3>
       <p>{esc(it["why"])}</p>
       <p class="look"><strong>What to look for:</strong> {esc(it["look"])}</p>
-      {buy(link(it))}
+      {buy(link(it), "View on Amazon.in →" if it.get("asin") else "View options on Amazon.in →")}
     </article>""")
         parts.append("  </div>\n</section>")
     parts.append("""<section class="how">
