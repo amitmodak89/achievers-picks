@@ -8,7 +8,7 @@ The build refuses to write if any Amazon link lacks the tag.
 import html, pathlib, re, sys
 from urllib.parse import quote_plus
 
-TAG = "amazonass0d8e-21"          # Amazon Associates tracking ID (store ID)
+TAG = "amazon0ae57-21"          # Amazon Associates tracking ID (store ID)
 STORE = "https://www.amazon.in"
 SITE = "https://picks.achieverstechnology.com"
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
